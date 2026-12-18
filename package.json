@@ -1,0 +1,50 @@
+{
+  "name": "gameiconhub",
+  "productName": "Game Icon Hub",
+  "version": "2.0.0",
+  "description": "Guarda el icono de tus juegos de Steam como accesos directos en el escritorio de Windows, aunque los desinstales.",
+  "main": "src/main/main.js",
+  "license": "Unlicense",
+  "author": "Joaquin Beas",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "steam-user": "^5.3.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.joaquinbeas.gameiconhub",
+    "productName": "Game Icon Hub",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Game Icon Hub"
+    }
+  },
+  "overrides": {
+    "adm-zip": "^0.6.1",
+    "steam-appticket": "^2.0.1"
+  }
+}
