@@ -10,7 +10,9 @@ le haces doble clic, Steam te ofrece volver a instalarlo.
 
 **[⬇ Descargar la última versión](https://github.com/JoaquinBeas/GameIconHub/releases/latest)**
 
-1. En la página de la release, descarga el instalador `.exe` (en *Assets*).
+1. En la página de la release, en *Assets*, descarga `Game.Icon.Hub.Setup.X.Y.Z.exe`
+   (el instalador). Si prefieres no instalar nada, `Game.Icon.Hub.X.Y.Z.exe` es la
+   versión portable: se ejecuta directamente.
 2. Ejecútalo y sigue el instalador. Se instala solo para tu usuario y no pide permisos
    de administrador.
 3. Windows puede mostrar el aviso **"Windows protegió su PC"** porque el instalador no
@@ -71,14 +73,11 @@ npm run dist       # instalador NSIS y versión portable en dist/
 
 ### Publicar una versión
 
-1. Sube la versión en `package.json` y haz commit.
-2. Ejecuta `npm run dist` en Windows.
-3. Crea una release en GitHub con la etiqueta `vX.Y.Z` y adjunta
-   el instalador `.exe` que se genera en `dist/`.
-
-La Action `build` pasa los tests en cada push. También puedes lanzarla a mano
-(**Actions → build → Run workflow**) para que compile el instalador en Windows y lo
-deje como artefacto descargable.
+1. Sube la versión en `package.json`, haz commit y push.
+2. Crea una release en GitHub con una etiqueta nueva `vX.Y.Z`
+   (o haz `git tag vX.Y.Z && git push origin vX.Y.Z`).
+3. La Action `build` pasa los tests, compila en Windows el instalador y la versión
+   portable, y los adjunta a la release ella sola.
 
 ### Estructura
 
